@@ -1,0 +1,32 @@
+# Configuracoes locais e credenciais
+/config.php
+/config.local.php
+/.env
+/.env.*
+!/.env.example
+
+# Bancos, dumps e dados importados
+*.sql
+*.sql.gz
+*.dump
+*.bak
+/backups/
+/uploads/
+
+# Arquivos temporarios e logs
+*.log
+*.tmp
+*.cache
+/releases/
+/.deck_build/
+
+# Artefatos locais de apresentacao
+/Apresentacao_Atacado_Pulse/
+/*.pptx
+/*.inspect.ndjson
+
+# Sistema operacional e IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
