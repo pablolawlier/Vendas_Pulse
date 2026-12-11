@@ -6,7 +6,7 @@ Sistema PHP + MySQL para XAMPP com importacao CSV, filtros, KPIs, rankings e ana
 
 1. Inicie Apache e MySQL no XAMPP.
 2. Copie `config.example.php` para `config.php`.
-3. Preencha em `config.php` somente as credenciais do seu ambiente local.
+3. Preencha em `config.php` somente as credenciais do seu ambiente local e, se houver, o cliente intercompany a excluir das oportunidades (`intercompany_customer`).
 4. Abra `http://localhost/atacado_pulse/install.php` e crie o administrador.
 5. Entre no painel e importe seus dados pela interface.
 

@@ -127,8 +127,8 @@ if($action==='opportunities'){
  $referenceDate=$pdo->query('SELECT MAX(order_date) FROM sales_orders')->fetchColumn();
  $seller=isset($_GET['seller'])?trim($_GET['seller']):'';
  $sellerSql=$seller!==''?' AND seller_name=?':'';
- $statement=$pdo->prepare("SELECT customer_document document,MAX(customer_name) name,MAX(seller_name) seller,MIN(order_date) first_order,MAX(order_date) last_order,COUNT(*) orders,SUM(revenue) revenue,AVG(revenue) ticket,DATEDIFF(?,MAX(order_date)) days_since,GREATEST(1,TIMESTAMPDIFF(MONTH,MIN(order_date),MAX(order_date))+1) active_months FROM sales_orders WHERE UPPER(TRIM(customer_name))<>?$sellerSql GROUP BY customer_document");
- $opportunityParams=array($referenceDate,'WMS SUPERMERCADOS DO BRASIL LT');if($seller!=='')$opportunityParams[]=$seller;
+ $excludedCustomer=strtoupper(trim(config()['intercompany_customer']??''));$excludedSql=$excludedCustomer!==''?' AND UPPER(TRIM(customer_name))<>?':'';$statement=$pdo->prepare("SELECT customer_document document,MAX(customer_name) name,MAX(seller_name) seller,MIN(order_date) first_order,MAX(order_date) last_order,COUNT(*) orders,SUM(revenue) revenue,AVG(revenue) ticket,DATEDIFF(?,MAX(order_date)) days_since,GREATEST(1,TIMESTAMPDIFF(MONTH,MIN(order_date),MAX(order_date))+1) active_months FROM sales_orders WHERE 1=1$excludedSql$sellerSql GROUP BY customer_document");
+ $opportunityParams=array($referenceDate);if($excludedCustomer!=='')$opportunityParams[]=$excludedCustomer;if($seller!=='')$opportunityParams[]=$seller;
  $statement->execute($opportunityParams);$customerRows=$statement->fetchAll();
  $rows=array();$summary=array('total'=>0,'high'=>0,'medium'=>0,'inactive'=>0,'at_risk'=>0,'one_time'=>0,'potential'=>0);
  foreach($customerRows as $row){
